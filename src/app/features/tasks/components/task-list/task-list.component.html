@@ -1,0 +1,100 @@
+<div class="task-header">
+
+  <div class="left-section">
+    <div class="icon-box">☰</div>
+
+    <div>
+      <div class="main-title">Tasks</div>
+      <div class="sub-title">All Tasks</div>
+      <div class="record-count">{{ tasks.length }} records</div>
+    </div>
+  </div>
+
+  <div class="right-section">
+    <button class="btn-new" (click)="openForm()">New Task</button>
+    <button class="btn-refresh" (click)="loadTasks()">Refresh</button>
+
+    <!-- <div class="search-box">
+      <input type="text"
+             placeholder="Search"
+             [(ngModel)]="searchText"
+             (input)="filterTasks()" />
+    </div> -->
+
+    <div class="search-box">
+  <input
+    type="text"
+    placeholder="Search"
+    [(ngModel)]="searchText"
+  />
+  <button class="btn-search" (click)="filterTasks()">Search</button>
+</div>
+
+
+  </div>
+
+</div>
+
+<table class="task-table">
+  <thead>
+    <tr>
+      <th>Assigned To</th>
+      <th>Status</th>
+      <th>Priority</th>
+      <th>Due Date</th>
+      <th>Description</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let task of tasks">
+      <td>{{ task.assignedTo }}</td>
+      <td>{{ task.status }}</td>
+      <td>{{ task.priority }}</td>
+      <td>{{ task.dueDate }}</td>
+      <td>{{ task.description }}</td>
+      
+
+       <td>
+      <button class="btn-edit" (click)="editTask(task)">Edit</button>
+      <button class="btn-delete" (click)="deleteTask(task.id)">Delete</button>
+    </td>
+
+    </tr>
+  </tbody>
+</table>
+
+<!-- Popup -->
+<div class="modal-overlay" *ngIf="showForm">
+  <div class="modal-box">
+    <app-task-form
+      [task]="selectedTask"
+      (saved)="closeForm()"
+      (cancelled)="closeForm()">
+    </app-task-form>
+  </div>
+</div>
+
+<div class="table-footer">
+
+  <!-- Left Side -->
+  <div class="footer-left">
+    <select>
+      <option selected>10</option>
+      <option>20</option>
+      <option>50</option>
+      <option>100</option>
+    </select>
+  </div>
+
+  <!-- Right Side -->
+  <div class="footer-right">
+    <button>« First</button>
+    <button>‹ Prev</button>
+    <button class="page-number">1</button>
+    <button>Next ›</button>
+    <button>Last »</button>
+  </div>
+
+</div>

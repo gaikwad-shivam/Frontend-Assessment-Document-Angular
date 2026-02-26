@@ -1,0 +1,55 @@
+<h2 class="form-title">
+  {{ formData.id ? 'Edit Task' : 'New Task' }}
+</h2>
+
+<div class="form-container">
+
+  <!-- Row 1 -->
+  <div class="form-row">
+    <div class="form-group">
+      <label>Assigned To</label>
+      <input type="text" [(ngModel)]="formData.assignedTo" />
+    </div>
+
+    <div class="form-group">
+      <label>Status</label>
+      <select [(ngModel)]="formData.status">
+        <option value="">Select Status</option>
+        <option>Not Started</option>
+        <option>In Progress</option>
+        <option>Completed</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="form-row">
+    <div class="form-group">
+      <label>Due Date</label>
+      <input type="date" [(ngModel)]="formData.dueDate" />
+    </div>
+
+    <div class="form-group">
+      <label>Priority</label>
+      <select [(ngModel)]="formData.priority">
+        <option value="">Select Priority</option>
+        <option>Low</option>
+        <option>Normal</option>
+        <option>High</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="form-group full-width">
+    <label>Description</label>
+    <textarea [(ngModel)]="formData.description"></textarea>
+  </div>
+
+  <!-- Buttons -->
+  <div class="form-actions">
+    <button class="btn-cancel" (click)="cancel()">Cancel</button>
+    <button class="btn-save" (click)="save()">Save</button>
+  </div>
+
+</div>
